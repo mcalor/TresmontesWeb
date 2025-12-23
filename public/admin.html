@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Tresmontes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <nav class="navbar">
+        <div class="nav-brand">Tresmontes Admin 🔴</div>
+        <div class="nav-user">
+            <span id="txtNombreUsuario">Cargando...</span>
+            <button id="btnLogout" class="btn-logout">Salir</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-content">
+        
+        <section class="stats-grid">
+            <div class="card stat-card blue">
+                <h3>Total Nómina</h3>
+                <p class="stat-number" id="lblTotal">0</p>
+            </div>
+            <div class="card stat-card green">
+                <h3>Entregados</h3>
+                <p class="stat-number" id="lblEntregados">0</p>
+            </div>
+            <div class="card stat-card orange">
+                <h3>Pendientes</h3>
+                <p class="stat-number" id="lblPendientes">0</p>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <h2>Detalle de Empleados</h2>
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Estado</th>
+                            <th>Nombre</th>
+                            <th>RUT</th>
+                            <th>Contrato</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaUsuarios">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+</html>

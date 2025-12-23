@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal - Tresmontes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <nav class="navbar" style="background-color: #457b9d;">
+        <div class="nav-brand">Mi Beneficio 🎁</div>
+        <div class="nav-user">
+            <span id="txtNombreEmpleado">Cargando...</span>
+            <button id="btnLogout" class="btn-logout">Salir</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-content">
+        
+        <div class="login-container" style="max-width: 400px; margin: 0 auto; text-align: center;">
+            
+            <h2 style="color: #1d3557; margin-bottom: 5px;">Tu Pase Digital</h2>
+            <p id="lblContrato" style="color: #666; font-size: 14px; margin-bottom: 20px;">...</p>
+
+            <div id="boxEstado" style="padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; margin-bottom: 20px;">
+                Cargando estado...
+            </div>
+
+            <hr class="divider">
+
+            <p style="margin-bottom: 15px;">Presenta este código al Guardia:</p>
+
+            <div style="display: flex; justify-content: center;">
+                <div id="contenedorQR" style="padding: 10px; background: white;"></div>
+            </div>
+
+            <h3 id="lblTipoCaja" style="color: #457b9d; margin-top: 20px;">...</h3>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="empleado.js"></script>
+
+</body>
+</html>

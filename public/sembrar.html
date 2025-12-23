@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sembrando Datos...</title>
+</head>
+<body style="background: #222; color: #0f0; font-family: monospace; padding: 50px;">
+
+    <h1>🌱 SEMBRANDO EMPLEADOS...</h1>
+    <ul id="lista" style="font-size: 18px;"></ul>
+
+    <script type="module">
+        // 1. IMPORTAR FIREBASE
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // 2. TU CONFIGURACIÓN (PÉGALA AQUÍ SI NO ES ESTA)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDRcEZCKIzwtqppKrb0tGkD9u7rXApVu1A",
+            authDomain: "authservice-f133c.firebaseapp.com",
+            databaseURL: "https://authservice-f133c-default-rtdb.firebaseio.com",
+            projectId: "authservice-f133c",
+            storageBucket: "authservice-f133c.firebasestorage.app",
+            messagingSenderId: "794996652440",
+            appId: "1:794996652440:web:39ae2afc496300ef2593ed"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // 3. LA LISTA DE NUEVOS EMPLEADOS
+        const nuevosEmpleados = [
+            // --- 2 INDEFINIDOS (Caja Premium) ---
+            {
+                nombre: "calquin", apellido: "Torres", rut: "1010", email: "calquin@tresmontes.cl",
+                clave: "123", rol: "EMPLEADO", contrato: "INDEFINIDO", entregado: false
+            },
+            {
+                nombre: "lidia", apellido: "Mora", rut: "2020", email: "lidia@tresmontes.cl",
+                clave: "123", rol: "EMPLEADO", contrato: "INDEFINIDO", entregado: false
+            },
+
+            // --- 3 PLAZO FIJO (Caja Estándar) ---
+            // {
+            //     nombre: "Romina", apellido: "Paredes", rut: "7777", email: "rominaparedes071@gmail.com",
+            //     clave: "123", rol: "EMPLEADO", contrato: "PLAZO FIJO", entregado: false
+            // },
+            // {
+            //     nombre: "Sandra", apellido: "Gallardo", rut: "8888", email: "sandragallardolagos@gmail.com",
+            //     clave: "123", rol: "EMPLEADO", contrato: "PLAZO FIJO", entregado: false
+            // },
+            // {
+            //     nombre: "Sebastian", apellido: "Ferreira", rut: "9999", email: "sebastianferreira371@gmail.com",
+            //     clave: "123", rol: "EMPLEADO", contrato: "PLAZO FIJO", entregado: false
+            // }
+        ];
+
+        // 4. FUNCIÓN DE SIEMBRA
+        async function sembrar() {
+            const lista = document.getElementById("lista");
+            
+            for (const usuario of nuevosEmpleados) {
+                try {
+                    // Usamos el EMAIL como ID del documento (igual que en tu app)
+                    // Si prefieres usar RUT como ID, cambia usuario.email por usuario.rut
+                    await setDoc(doc(db, "usuarios", usuario.email), usuario);
+                    
+                    const item = document.createElement("li");
+                    item.innerText = `✅ Creado: ${usuario.nombre} (${usuario.contrato}) - RUT: ${usuario.rut}`;
+                    lista.appendChild(item);
+                    
+                } catch (error) {
+                    console.error(error);
+                    const item = document.createElement("li");
+                    item.style.color = "red";
+                    item.innerText = `❌ Error con ${usuario.nombre}: ${error.message}`;
+                    lista.appendChild(item);
+                }
+            }
+
+            alert("¡Siembra terminada! Ya puedes probar con estos RUTs.");
+        }
+
+        // Ejecutar inmediatamente
+        sembrar();
+
+    </script>
+</body>
+</html>

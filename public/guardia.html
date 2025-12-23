@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona Guardia - Tresmontes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body class="dashboard-body">
+
+    <nav class="navbar" style="background-color: #E76F51;">
+        <div class="nav-brand">Zona de Control 🛡️</div>
+        <div class="nav-user">
+            <span id="txtNombreGuardia">Guardia</span>
+            <button id="btnLogout" class="btn-logout">Salir</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-content">
+        
+        <div class="login-container" style="max-width: 500px; margin: 0 auto;">
+            <h2>Buscar Empleado</h2>
+            
+            <div id="reader" style="width: 100%; margin-bottom: 20px;"></div>
+            
+            <p style="margin-bottom: 20px; color: #666;">Escanea el QR o escribe el RUT:</p>
+
+            <div class="input-group">
+                <input type="text" id="txtRutBusqueda" placeholder="Ej: 3333">
+            </div>
+            <button id="btnBuscar" class="btn btn-primary">BUSCAR EN NÓMINA</button>
+
+            <hr class="divider">
+
+            <div id="cardResultado" style="display: none; text-align: left;">
+                <h3 id="lblNombre" style="color: #264653;">Nombre del Empleado</h3>
+                <p id="lblCaja" style="font-weight: bold; margin: 10px 0; font-size: 18px;">🎁 CAJA PREMIUM</p>
+                <p>Estado Actual: <span id="lblEstado" style="font-weight: bold;">PENDIENTE</span></p>
+
+                <button id="btnConfirmar" class="btn" style="background-color: #2A9D8F; color: white; margin-top: 20px;">
+                    CONFIRMAR ENTREGA
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="guardia.js"></script>
+
+</body>
+</html>

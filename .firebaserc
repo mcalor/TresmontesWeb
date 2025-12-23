@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "authservice-f133c"
+  },
+  "targets": {
+    "authservice-f133c": {
+      "hosting": {
+        "web-oficial": [
+          "beneficiostresmontes"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
